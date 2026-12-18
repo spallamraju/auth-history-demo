@@ -1,0 +1,59 @@
+Take home - test
+
+Question
+Create an HTTP GET method to fetch information from the articles and article_users databases. The data may span multiple pages, accessible by appending &page=num, where num is the page number.
+
+Function Description
+Given a string of author, getAuthorHistory must perform the following tasks:
+Initialize the history array to store a list of string elements.
+Query https://jsonmock.hackerrank.com/api/article_users?username=<authorName>(replace <authorName>) to retrieve author information in the  data field.
+Store the value of the about field from the query response.  If the about field is empty or null, do not store a value for this item.
+Query https://jsonmock.hackerrank.com/api/articles?author=<authorName>(replace <authorName>), to retrieve the list of author's articles in the data field.
+Add the title from each record returned in the data field to the history array.
+If the title field is null or empty then use the story_title to add in the history array.
+If the title and story_title fields are null or empty then ignore the record to add in the history array.
+Based on the total_pagescount, fetch all the data (pagination), and repeat steps 4 and 5.
+Return the history array.
+
+The query response from the website is a JSON response with the following five fields:
+page: the current page
+per_page: the maximum number of results per page
+total: the total number of records in the search result
+total_pages: the total number of pages which must be queried to get all the results
+data: an array of JSON objects that contain article information
+
+
+My Analysis:
+
+Data is from :
+articles
+article_users
+
+Http method GET
+
+
+List<String> getAuthorHistory(String authorName)
+
+First we need to fetch data from HTTP GET request:
+https://jsonmock.hackerrank.com/api/article_users?username=<authorName>(replace <authorName>)
+We need to get the response by sending HTTP GET Request:
+
+Fetch data from Response and get Author Details.
+ "about" may be empty or null then no need to store in the history list.
+
+
+ 2. Execute below Http request to fetch articles:
+https://jsonmock.hackerrank.com/api/articles?author=<authorName>(replace <authorName>),
+
+We need to fetch data field from the response.
+fetch titles from each record
+
+check title is null, then check story_title, if it is null ignore otherwise store in history
+
+based on total_count we need to iterate
+
+
+ "Java developer / team leader at inetsoftware.de by day\u003Cp\u003EiOS developer by night\u003Cp\u003Ehttp://www.mindscopeapp.com\u003Cp\u003Ehttp://inflightassistant.info\u003Cp\u003Ehttp://appstore.com/johngoering\u003Cp\u003E[ my public key: https://keybase.io/johngoering; my proof: https://keybase.io/johngoering/sigs/I1UIk7t3PjfB5v2GI-fhiOMvdkzn370_Z2iU5GitXa0 ]\u003Cp\u003Ehnchat:oYwa7PJ4Yaf1Vw9Om4ju"
+ "A Message to Our Customers"
+ “Was isolated from 1999 to 2006 with a 486. Built my own late 80s OS
+ Apple’s declining software quality
